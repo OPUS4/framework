@@ -93,6 +93,9 @@ abstract class AbstractModel implements PropertySupportInterface, ModelInterface
     /** @var Properties Access object for internal properties associated with model */
     private static $propertiesService;
 
+    /** @var array Properties used for processing, that are not stored in database */
+    private $transientProperties;
+
     /**
      * Call to _init().
      */
@@ -274,7 +277,7 @@ abstract class AbstractModel implements PropertySupportInterface, ModelInterface
      * Checks if a given field exists as internal or external field.
      *
      * @param string $name Name of the requested field.
-     * @return Field The requested field instance. If no such instance can be found, null is returned.
+     * @return bool The requested field instance. If no such instance can be found, null is returned.
      */
     public function hasField($name)
     {
@@ -286,7 +289,7 @@ abstract class AbstractModel implements PropertySupportInterface, ModelInterface
      * Checks if a given field exists as internal or external field.
      *
      * @param string $name Name of the requested field.
-     * @return Field The requested field instance. If no such instance can be found, null is returned.
+     * @return bool The requested field instance. If no such instance can be found, null is returned.
      */
     public function hasMultipleValueField($name)
     {
@@ -697,5 +700,38 @@ abstract class AbstractModel implements PropertySupportInterface, ModelInterface
         }
 
         return self::$propertiesService;
+    }
+
+    /**
+     * TODO Create interface TransientPropertiesInterface to opus4-common
+     */
+    public function setTransientProperty(string $key, mixed $value): self
+    {
+        if (null === $this->transientProperties) {
+            $this->transientProperties = [];
+        }
+        if (null !== $value) {
+            $this->transientProperties[$key] = $value;
+        } else {
+            unset($this->transientProperties[$key]);
+            if (count($this->transientProperties) === 0) {
+                $this->transientProperties = null;
+            }
+        }
+        return $this;
+    }
+
+    public function getTransientProperty(string $key): mixed
+    {
+        if (isset($this->transientProperties[$key])) {
+            return $this->transientProperties[$key];
+        } else {
+            return null;
+        }
+    }
+
+    public function getTransientProperties(): array|null
+    {
+        return $this->transientProperties;
     }
 }
