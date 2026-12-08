@@ -33,6 +33,7 @@ namespace OpusTest\Model;
 
 use Opus\Common\Date;
 use Opus\Common\Document;
+use Opus\Common\File;
 use Opus\Common\Identifier;
 use Opus\Common\Log;
 use Opus\Common\Model\ModelException;
@@ -662,5 +663,37 @@ class AbstractModelTest extends TestCase
         $properties = $propertiesService->getProperties($docId, $doc->getModelType());
 
         $this->assertCount(0, $properties);
+    }
+
+    public function testSetTransientProperty()
+    {
+        $file = File::new();
+        $file->setTransientProperty('accessRoles', 'role1');
+        $this->assertEquals('role1', $file->getTransientProperty('accessRoles'));
+        $file->setTransientProperty('accessRoles', null);
+        $this->assertNull($file->getTransientProperty('accessRoles'));
+    }
+
+    public function testGetTransientProperty()
+    {
+        $file = File::new();
+        $this->assertNull($file->getTransientProperty('accessRoles'));
+        $file->setTransientProperty('accessRoles', 'role1');
+        $this->assertEquals('role1', $file->getTransientProperty('accessRoles'));
+    }
+
+    public function testGetTransientProperties()
+    {
+        $file = File::new();
+        $this->assertNull($file->getTransientProperties());
+        $file->setTransientProperty('accessRoles', 'role1');
+        $file->setTransientProperty('testProp', 'value1');
+        $this->assertEqualsCanonicalizing([
+            'accessRoles' => 'role1',
+            'testProp'    => 'value1',
+        ], $file->getTransientProperties());
+        $file->setTransientProperty('accessRoles', null);
+        $file->setTransientProperty('testProp', null);
+        $this->assertNull($file->getTransientProperties());
     }
 }
