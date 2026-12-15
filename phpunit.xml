@@ -9,7 +9,6 @@
          xsi:noNamespaceSchemaLocation="./vendor/phpunit/phpunit/phpunit.xsd"
          cacheDirectory=".phpunit.cache"
          displayDetailsOnPhpunitDeprecations="true"
-         displayDetailsOnPhpunitNotices="true"
          displayDetailsOnTestsThatTriggerErrors="true"
          displayDetailsOnTestsThatTriggerWarnings="true"
          displayDetailsOnTestsThatTriggerDeprecations="true">
