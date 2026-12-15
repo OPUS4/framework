@@ -12,8 +12,7 @@
          displayDetailsOnPhpunitNotices="true"
          displayDetailsOnTestsThatTriggerErrors="true"
          displayDetailsOnTestsThatTriggerWarnings="true"
-         displayDetailsOnTestsThatTriggerDeprecations="true"
-         displayDetailsOnTestsThatTriggerNotices="true">
+         displayDetailsOnTestsThatTriggerDeprecations="true">
   <testsuite name="FrameworkTests">
     <directory>./tests</directory>
   </testsuite>
