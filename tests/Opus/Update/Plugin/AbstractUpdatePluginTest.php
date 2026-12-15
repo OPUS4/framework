@@ -46,7 +46,15 @@ class AbstractUpdatePluginTest extends TestCase
     {
         parent::setUp();
 
-        $this->stub = $this->getMockForAbstractClass(AbstractUpdatePlugin::class);
+        $this->stub = new class extends AbstractUpdatePlugin {
+            /**
+             * @return mixed
+             */
+            public function run()
+            {
+                return 0;
+            }
+        };
     }
 
     public function testQuietModeOff()
