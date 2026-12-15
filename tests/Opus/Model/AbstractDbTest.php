@@ -43,6 +43,7 @@ use OpusTest\Model\Mock\CheckFieldOrderDummyClass;
 use OpusTest\Model\Mock\ModelAbstractDbMock;
 use OpusTest\Model\Mock\ModelDefiningAbstractExternalField;
 use OpusTest\Model\Mock\ModelDefiningExternalField;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Zend_Db_Table;
 use Zend_Validate_Date;
@@ -254,8 +255,8 @@ class AbstractDbTest extends TestCase
      *
      * @param int   $testtableId Id of dataset to load.
      * @param mixed $value        Expected Value.
-     * @dataProvider abstractDataSetDataProvider
      */
+    #[DataProvider('abstractDataSetDataProvider')]
     public function testValueAfterLoadById($testtableId, $value)
     {
         $obj    = new AbstractDbMock($testtableId);
@@ -785,8 +786,8 @@ class AbstractDbTest extends TestCase
      *
      * @param string $call
      * @param mixed  $expect
-     * @dataProvider pluginCallnameProvider
      */
+    #[DataProvider('pluginCallnameProvider')]
     public function testRegisteredPluginGetsCalled($call, $expect)
     {
         // create mock plugin to register method calls

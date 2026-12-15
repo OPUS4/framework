@@ -173,17 +173,17 @@ class DocumentRepositoryTest extends TestCase
 
         $this->assertCount(4, $info);
         $this->assertEqualsCanonicalizing([
-            $docId1 => [$docId1, 'Title 1', 'eng'],
-            $docId3 => [$docId3, 'Title 3', 'deu'],
-            $docId5 => [$docId5, $titles[0]->getValue(), $titles[0]->getLanguage()],
-            $docId6 => [$docId6, 'Title 6', 'eng'],
+            $docId1 => ['docId' => $docId1, 'value' => 'Title 1', 'language' => 'eng'],
+            $docId3 => ['docId' => $docId3, 'value' => 'Title 3', 'language' => 'deu'],
+            $docId5 => ['docId' => $docId5, 'value' => $titles[0]->getValue(), 'language' => $titles[0]->getLanguage()],
+            $docId6 => ['docId' => $docId6, 'value' => 'Title 6', 'language' => 'eng'],
         ], $info);
 
         $info = $documentRepository->getSiteLinksInfo(2011);
 
         $this->assertCount(1, $info);
         $this->assertEqualsCanonicalizing([
-            $docId4 => [$docId4, 'Title 4', 'deu'],
+            $docId4 => ['docId' => $docId4, 'value' => 'Title 4', 'language' => 'deu'],
         ], $info);
 
         $title = $info[$docId4];

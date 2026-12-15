@@ -66,6 +66,8 @@ use Opus\SubjectSwd;
 use Opus\Title;
 use OpusTest\Model\Mock\ModelWithNonAbstractExtendingClassField;
 use OpusTest\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use Zend_Config;
 use Zend_Locale;
 
@@ -251,9 +253,8 @@ class DocumentTest extends TestCase
     /**
      * Test if storing a document wich has a linked model doesnt throw
      * an Opus\Model\ModelException.
-     *
-     * @doesNotPerformAssertions
      */
+    #[DoesNotPerformAssertions]
     public function testStoreWithLinkToIndependentModel()
     {
         $doc = new Document();
@@ -298,8 +299,8 @@ class DocumentTest extends TestCase
      * Test if a document's fields come out of the database as they went in.
      *
      * @param array $documentDataset Array with valid data of documents.
-     * @dataProvider validDocumentDataProvider
      */
+    #[DataProvider('validDocumentDataProvider')]
     public function testDocumentFieldsPersistDatabaseStorage(array $documentDataset)
     {
         $document = new Document();
@@ -1612,9 +1613,8 @@ class DocumentTest extends TestCase
 
     /**
      * Regression test for OPUSVIER-2111
-     *
-     * @doesNotPerformAssertions
      */
+    #[DoesNotPerformAssertions]
     public function testTruncateExceptionIsNotThrown()
     {
         $d                 = new Document();
@@ -1989,9 +1989,8 @@ class DocumentTest extends TestCase
 
     /**
      * Regression Test for OPUSVIER-3203
-     *
-     * @doesNotPerformAssertions
      */
+    #[DoesNotPerformAssertions]
     public function testDeleteFields()
     {
         $title = new Title();
@@ -3912,9 +3911,8 @@ class DocumentTest extends TestCase
      * The database contains the shorter value so the truncation check fails.
      *
      * TODO review this test - is it still valid after deletePermanent was removed?
-     *
-     * @doesNotPerformAssertions
      */
+    #[DoesNotPerformAssertions]
     public function testNoTruncateExceptionDeletingDocumentUsingOutOfDateObject()
     {
         $doc = new Document();
@@ -4021,8 +4019,8 @@ class DocumentTest extends TestCase
 
     /**
      * @param string $type
-     * @dataProvider getIdentifierTypes
      */
+    #[DataProvider('getIdentifierTypes')]
     public function testGetIdentifierDiffersFromGetIdentiferForType($type)
     {
         $doc = new Document();

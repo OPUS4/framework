@@ -31,6 +31,7 @@ use Opus\Model\Xml\Cache;
 use Opus\Person;
 use Opus\TitleAbstract;
 use OpusTest\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 use function array_key_exists;
 use function count;
@@ -205,8 +206,8 @@ class CacheTest extends TestCase
 
     /**
      * @param array $dataSet
-     * @dataProvider invalidCombinationOfIdAndVersion
      */
+    #[DataProvider('invalidCombinationOfIdAndVersion')]
     public function testGetReturnsEmptyXmlByInvalidDataOnEmptyCache($dataSet)
     {
         $cache  = new Cache();
@@ -218,8 +219,8 @@ class CacheTest extends TestCase
 
     /**
      * @param array $dataSet
-     * @dataProvider invalidCombinationOfIdAndVersion
      */
+    #[DataProvider('invalidCombinationOfIdAndVersion')]
     public function testGetReturnsEmptyXmlByInvalidDataOnFilledCache($dataSet)
     {
         // initial test setup

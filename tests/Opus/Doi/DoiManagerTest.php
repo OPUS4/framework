@@ -45,6 +45,7 @@ use Opus\Doi\RegistrationException;
 use Opus\Person;
 use Opus\Title;
 use OpusTest\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use Zend_Config;
 use Zend_Log;
 
@@ -334,9 +335,7 @@ class DoiManagerTest extends TestCase
         $this->assertNull($result);
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testVerifyWithUnregisteredDoi()
     {
         $docId      = $this->createTestDocWithDoi('10.5072/OPUS4-');
@@ -608,9 +607,7 @@ class DoiManagerTest extends TestCase
         $this->assertEquals('10.5072/OPUS4-' . $docId, $doiValue);
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testDeleteMetadataForDoiDocWithoutDoi()
     {
         $doc = new Document();
@@ -620,9 +617,7 @@ class DoiManagerTest extends TestCase
         $doiManager->deleteMetadataForDoi($doc);
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testDeleteMetadataForDoiDocWithExternalDoi()
     {
         $this->adaptDoiConfiguration([
@@ -637,9 +632,7 @@ class DoiManagerTest extends TestCase
         $doiManager->deleteMetadataForDoi(new Document($docId));
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testDeleteMetadataForDoiDocWithLocalDoi()
     {
         $this->adaptDoiConfiguration([
@@ -654,9 +647,7 @@ class DoiManagerTest extends TestCase
         $doiManager->deleteMetadataForDoi(new Document($docId));
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testDeleteMetadataForDoiDocWithLocalRegisteredDoi()
     {
         $this->adaptDoiConfiguration([
@@ -678,9 +669,7 @@ class DoiManagerTest extends TestCase
         $doiManager->deleteMetadataForDoi(new Document($docId));
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testDeleteMetadataForDoiDocWithLocalVerifiedDoi()
     {
         $this->adaptDoiConfiguration([

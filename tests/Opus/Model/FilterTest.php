@@ -37,6 +37,7 @@ use Opus\Model\AbstractModel;
 use Opus\Model\Filter;
 use opusFilterTestMock;
 use OpusTest\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 use function array_values;
 use function class_exists;
@@ -175,9 +176,8 @@ class FilterTest extends TestCase
 
     /**
      * Test if calling add<Fieldname>() on a non-blacklisted field is allowed.
-     *
-     * @doesNotPerformAssertions
      */
+    #[DoesNotPerformAssertions]
     public function testAddCallToNotBlacklistedFieldNotThrowsAnException()
     {
         try {
@@ -201,9 +201,8 @@ class FilterTest extends TestCase
 
     /**
      * Test if calling get<Fieldname>() on a non-blacklisted field is allowed.
-     *
-     * @doesNotPerformAssertions
      */
+    #[DoesNotPerformAssertions]
     public function testGetCallToNotBlacklistedFieldNotThrowsAnException()
     {
         try {
@@ -227,9 +226,8 @@ class FilterTest extends TestCase
 
     /**
      * Test if calling set<Fieldname>() on a non-blacklisted field is allowed.
-     *
-     * @doesNotPerformAssertions
      */
+    #[DoesNotPerformAssertions]
     public function testSetCallToNotBlacklistedFieldNotThrowsAnException()
     {
         try {

@@ -47,6 +47,7 @@ use Opus\Db\LinkIprangesRoles;
 use Opus\Db\TableGateway;
 use Opus\Db\UserRoles;
 use OpusTest\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use Zend_Config;
 
 use function count;
@@ -188,9 +189,7 @@ class RealmTest extends TestCase
         $this->assertSame($realm, Realm::getInstance());
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testSetUserSuccess()
     {
         $this->setUpUserUser();
@@ -238,9 +237,7 @@ class RealmTest extends TestCase
         }
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testSetIpSuccess()
     {
         $this->setUpIp();

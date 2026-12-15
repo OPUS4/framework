@@ -36,6 +36,7 @@ use Opus\Common\Security\SecurityException;
 use Opus\Db\Accounts;
 use Opus\Db\TableGateway;
 use OpusTest\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use Zend_Db_Table;
 
 use function sha1;
@@ -75,9 +76,8 @@ class AccountTest extends TestCase
 
     /**
      * Test if creating a new account on a clean database works.
-     *
-     * @doesNotPerformAssertions
      */
+    #[DoesNotPerformAssertions]
     public function testCreate()
     {
         $account = Account::new();
@@ -85,9 +85,8 @@ class AccountTest extends TestCase
 
     /**
      * Test setting of login and password.
-     *
-     * @doesNotPerformAssertions
      */
+    #[DoesNotPerformAssertions]
     public function testSetCredentials()
     {
         $account = Account::new();

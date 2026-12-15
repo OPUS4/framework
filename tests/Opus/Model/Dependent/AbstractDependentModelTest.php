@@ -37,6 +37,7 @@ use Opus\Document;
 use Opus\Model\Dependent\AbstractDependentModel;
 use Opus\Model\Plugin\InvalidateDocumentCache;
 use OpusTest\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use Zend_Db_Adapter;
 use Zend_Db_Table;
 use Zend_Db_Table_Abstract;
@@ -148,18 +149,18 @@ class AbstractDependentModelTest extends TestCase
 
         $this->mockTableRow->expects($this->any())
             ->method('delete')
-            ->will($this->returnValue(1));
+            ->willReturn(1);
 
         $this->mockTableGateway->expects($this->any())
             ->method('createRow')
-            ->will($this->returnValue($this->mockTableRow));
+            ->willReturn($this->mockTableRow);
 
         $this->cut = $this->getMockBuilder(AbstractDependentModel::class)
             ->onlyMethods(['init', 'getId'])
             ->setConstructorArgs([null, $this->mockTableGateway])
             ->getMock();
 
-        $this->cut->expects($this->any())->method('getId')->will($this->returnValue(4711));
+        $this->cut->expects($this->any())->method('getId')->willReturn(4711);
         // unregister plugin to avoid side effects using mock object
         // plugin relies on table gateway class which is not available
         try {
@@ -214,9 +215,8 @@ class AbstractDependentModelTest extends TestCase
 
     /**
      * Test if doDelete() accepts a valid deletion token.
-     *
-     * @doesNotPerformAssertions
      */
+    #[DoesNotPerformAssertions]
     public function testDoDeleteAcceptsValidDeletionToken()
     {
         try {

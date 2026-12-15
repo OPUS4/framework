@@ -41,6 +41,7 @@ use Opus\Model\UnknownPropertyKeyException;
 use Opus\Person;
 use Opus\Version;
 use OpusTest\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionClass;
 use Zend_Db_Adapter_Exception;
 
@@ -278,8 +279,8 @@ class PropertiesTest extends TestCase
     /**
      * @param string $key
      * @throws Zend_Db_Adapter_Exception
-     * @dataProvider validKeyProvider
      */
+    #[DataProvider('validKeyProvider')]
     public function testRegisterKeyValidKey($key)
     {
         $properties = $this->properties;
@@ -310,8 +311,8 @@ class PropertiesTest extends TestCase
     /**
      * @param string $key
      * @throws Zend_Db_Adapter_Exception
-     * @dataProvider invalidKeyProvider
      */
+    #[DataProvider('invalidKeyProvider')]
     public function testRegisterKeyInvalidKey($key)
     {
         $properties = $this->properties;
@@ -1160,7 +1161,6 @@ class PropertiesTest extends TestCase
     {
         $reflect = new ReflectionClass(Properties::class);
         $method  = $reflect->getMethod('getKeyId');
-        $method->setAccessible(true);
 
         $properties = $this->properties;
 

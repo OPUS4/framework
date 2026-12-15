@@ -40,6 +40,7 @@ namespace OpusTest\Db\Adapter\Pdo;
 use Exception;
 use Opus\Common\Config;
 use OpusTest\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use Zend_Db;
 use Zend_Db_Adapter_Abstract;
 use Zend_Db_Table;
@@ -95,9 +96,8 @@ class Mysqlutf8Test extends TestCase
 
     /**
      * Test if starting nested transactions gets handeld by the adapter.
-     *
-     * @doesNotPerformAssertions
      */
+    #[DoesNotPerformAssertions]
     public function testStartNestingTransactions()
     {
         $dba = Zend_Db_Table::getDefaultAdapter();
@@ -111,9 +111,8 @@ class Mysqlutf8Test extends TestCase
 
     /**
      * Test if all opened transactions can be committed.
-     *
-     * @doesNotPerformAssertions
      */
+    #[DoesNotPerformAssertions]
     public function testCommitNestedTransactions()
     {
         $this->markTestSkipped('#403 test broken');
@@ -139,10 +138,9 @@ class Mysqlutf8Test extends TestCase
 
     /**
      * Test if all opened transactions can be ended by rollback.
-     *
-     * @doesNotPerformAssertions
      * FIXME: design fault: on rollback should abort all enclosing transactions!
      */
+    #[DoesNotPerformAssertions]
     public function testRollbackNestedTransactions()
     {
         $this->markTestSkipped('#403 test broken');

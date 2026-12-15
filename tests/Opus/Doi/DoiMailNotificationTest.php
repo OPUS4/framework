@@ -39,6 +39,7 @@ use Opus\Document;
 use Opus\Doi\ConfigRecipientProvider;
 use Opus\Doi\DoiMailNotification;
 use OpusTest\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use Zend_Config;
 
 /**
@@ -123,9 +124,7 @@ class DoiMailNotificationTest extends TestCase
         $this->assertFalse($notification->isEnabled());
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testSendMailEmpty()
     {
         $this->adaptDoiConfiguration([
@@ -136,9 +135,7 @@ class DoiMailNotificationTest extends TestCase
         $notification->sendRegistrationEmail();
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testSendMailSingle()
     {
         Config::get()->merge(new Zend_Config([
@@ -157,9 +154,7 @@ class DoiMailNotificationTest extends TestCase
         $notification->sendRegistrationEmail();
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testSendMailMultiple()
     {
         Config::get()->merge(new Zend_Config([

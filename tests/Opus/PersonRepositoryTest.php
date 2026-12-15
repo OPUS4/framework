@@ -43,6 +43,7 @@ use Opus\Db\Persons;
 use Opus\Db\TableGateway;
 use Opus\Title;
 use OpusTest\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 use function array_column;
 use function array_push;
@@ -1679,8 +1680,8 @@ class PersonRepositoryTest extends TestCase
     /**
      * @param string $orcid
      * @param string $expected
-     * @dataProvider orcidProvider
      */
+    #[DataProvider('orcidProvider')]
     public function testNormalizeOrcidValues($orcid, $expected)
     {
         $person = Person::new();

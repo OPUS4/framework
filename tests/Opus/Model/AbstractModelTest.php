@@ -302,9 +302,9 @@ class AbstractModelTest extends TestCase
         $model->addField($field);
 
         // expect call to isValid (wich will return false)
-        $submodel->expects($this->any())
+        $submodel->expects($this->once())
             ->method('isValid')
-            ->will($this->returnValue(false));
+            ->willReturn(false);
 
         $result = $model->isValid();
         $this->assertFalse($result, 'Validation should fail because submodel validation failes.');

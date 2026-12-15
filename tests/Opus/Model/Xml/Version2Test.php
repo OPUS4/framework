@@ -38,6 +38,7 @@ use Opus\Person;
 use Opus\Title;
 use Opus\TitleAbstract;
 use OpusTest\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 use function date;
 
@@ -191,9 +192,8 @@ class Version2Test extends TestCase
 
     /**
      * Test if correct Type element gets found to determine the document type.
-     *
-     * @doesNotPerformAssertions
      */
+    #[DoesNotPerformAssertions]
     public function testConstructionFromCorrectTypeElement()
     {
         $docXml = '<?xml version="1.0"?>
