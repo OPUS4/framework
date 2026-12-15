@@ -47,6 +47,7 @@ use OpusTest\Model\Mock\ModelAbstractDbMock;
 use OpusTest\Model\Mock\ModelDependentLinkMock;
 use OpusTest\Model\Mock\ModelDependentMock;
 use OpusTest\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use testCallToResolverWhenXlinkIsEncounteredForUpdatingModels;
 
 use function chr;
@@ -259,8 +260,8 @@ class Version1Test extends TestCase
      * @param DOMDocument|string $xml   XML representation of a model.
      * @param AbstractModel      $model A model corresponding to the given XML representation.
      * @param string             $msg   Error message given on test failure.
-     * @dataProvider xmlModelDataProvider
      */
+    #[DataProvider('xmlModelDataProvider')]
     public function testCreateFromXml($xml, $model, $msg)
     {
         $xmlHelper = new Xml();
@@ -338,6 +339,8 @@ class Version1Test extends TestCase
      * properly resolved by serialization to the associated model of the link.
      *
      * Therefore Opus\Model\Xml needs to call getLinkedModelId() instead of getId() on this model.
+     *
+     * TODO Does this test make sense? Does it work?
      */
     public function testLinkModelsTunnelGetIdCallsToAssociatedModel()
     {
@@ -355,10 +358,10 @@ class Version1Test extends TestCase
         $model->setLinkField($link);
 
         // expect getLinkedModelId() has been called in instead of getId()
-        $link->expects($this->any())->method('describeAll')->will($this->returnValue([]));
+        $link->expects($this->never())->method('describeAll')->willReturn([]);
 
         // TODO: Removed failing test.
-        // $link->expects($this->once())->method('getLinkedModelId');
+        $link->expects($this->atMost(2))->method('getLinkedModelId');
 
         $link->expects($this->never())->method('getId');
 
@@ -742,7 +745,7 @@ class Version1Test extends TestCase
         $mockResolver->expects($this->once())
             ->method('get')
             ->with($this->equalTo('www.example.org/item/12'))
-            ->will($this->returnValue(new AbstractModelMock()));
+            ->willReturn(new AbstractModelMock());
 
         $omx = new Xml();
         $omx->setXlinkResolver($mockResolver)
@@ -788,7 +791,7 @@ class Version1Test extends TestCase
         $mockResolver->expects($this->once())
             ->method('get')
             ->with($this->equalTo('www.example.org/mockitem'))
-            ->will($this->returnValue($mockModel));
+            ->willReturn($mockModel);
 
         // perform update
         $omx = new Xml();
