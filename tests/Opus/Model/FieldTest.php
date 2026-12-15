@@ -41,6 +41,7 @@ use Opus\Model\Field;
 use OpusTest\Model\Mock\ModelAbstractDbMock;
 use OpusTest\Model\Mock\ModelDependentMock;
 use OpusTest\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use stdClass;
 
 use function get_class;
@@ -190,8 +191,8 @@ class FieldTest extends TestCase
      * as multiplicity.
      *
      * @param string $value
-     * @dataProvider invalidSetMultiplicityValuesDataProvider
      */
+    #[DataProvider('invalidSetMultiplicityValuesDataProvider')]
     public function testInputValuesForMultiplicityAreIntegerOrStar($value)
     {
         $this->expectException('InvalidArgumentException');
@@ -334,8 +335,8 @@ class FieldTest extends TestCase
      * @param string $func
      * @param mixed  $input
      * @param mixed  $output
-     * @dataProvider setterGetterCallDataProvider
      */
+    #[DataProvider('setterGetterCallDataProvider')]
     public function testSetterGetterTypeCastingInputValues($func, $input, $output)
     {
         $field = new Field('MyField');

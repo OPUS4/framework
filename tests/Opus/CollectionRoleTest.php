@@ -40,6 +40,7 @@ use Opus\Common\Model\NotFoundException;
 use Opus\Model\Xml\Cache;
 use OpusTest\Model\Plugin\AbstractPluginMock;
 use OpusTest\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 use function count;
 use function in_array;
@@ -1261,8 +1262,8 @@ class CollectionRoleTest extends TestCase
      * Validierung von ungültigen Namen für CollectionRoles (OPUSVIER-4022)
      *
      * @param string $invalidName
-     * @dataProvider invalidCollectionRoleNameDataProvider
      */
+    #[DataProvider('invalidCollectionRoleNameDataProvider')]
     public function testInvalidCollectionRoleName($invalidName)
     {
         $collRole = new CollectionRole();

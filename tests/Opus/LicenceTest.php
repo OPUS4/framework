@@ -36,6 +36,7 @@ use Opus\Licence;
 use Opus\Model\DbConstrainViolationException;
 use Opus\Model\Xml\Cache;
 use OpusTest\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 use function count;
 use function sleep;
@@ -211,9 +212,8 @@ class LicenceTest extends TestCase
 
     /**
      * Multiple licences can have NULL for column 'name'.
-     *
-     * @doesNotPerformAssertions
      */
+    #[DoesNotPerformAssertions]
     public function testNameNullNotUnique()
     {
         $licence = new Licence();

@@ -42,6 +42,7 @@ use Opus\Doi\Generator\DefaultGenerator;
 use Opus\Identifier\DoiAlreadyExistsException;
 use Opus\Identifier\UrnAlreadyExistsException;
 use OpusTest\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use Zend_Config;
 use Zend_Exception;
 
@@ -102,9 +103,8 @@ class IdentifierTest extends TestCase
 
     /**
      * Regression test for OPUSVIER-2289
-     *
-     * @doesNotPerformAssertions
      */
+    #[DoesNotPerformAssertions]
     public function testFailDoubleUrnForSameDocument()
     {
         $testUrn  = 'nbn:de:kobv:test123';

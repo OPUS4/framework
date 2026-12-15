@@ -47,6 +47,7 @@ use Opus\Model\Xml\Cache;
 use OpusTest\Model\Plugin\AbstractPluginMock;
 use OpusTest\TestAsset\NestedSetValidator;
 use OpusTest\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 use function count;
 use function in_array;
@@ -713,9 +714,8 @@ class CollectionTest extends TestCase
 
     /**
      * Regression Test for OPUSVIER-3145
-     *
-     * @doesNotPerformAssertions
      */
+    #[DoesNotPerformAssertions]
     public function testStoreCollection()
     {
         $collectionRole = CollectionRole::new();

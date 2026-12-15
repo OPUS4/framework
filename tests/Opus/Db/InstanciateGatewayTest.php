@@ -60,6 +60,7 @@ use Opus\Db\Persons;
 use Opus\Db\TableGateway;
 use Opus\Db\UserRoles;
 use OpusTest\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 use function get_class;
 use function is_array;
@@ -125,8 +126,8 @@ class InstanciateGatewayTest extends TestCase
      * Test if a given table gateway class can be instanciated.
      *
      * @param string $tableGateway Class name of a table gateway.
-     * @dataProvider tableGatewayDataProvider
      */
+    #[DataProvider('tableGatewayDataProvider')]
     public function testSpawnGateway($tableGateway)
     {
         try {

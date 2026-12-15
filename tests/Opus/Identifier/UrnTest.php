@@ -25,21 +25,15 @@
  * along with OPUS; if not, write to the Free Software Foundation, Inc., 51
  * Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  *
- * @copyright   Copyright (c) 2008-2010, OPUS 4 development team
+ * @copyright   Copyright (c) 2008, OPUS 4 development team
  * @license     http://www.gnu.org/licenses/gpl.html General Public License
- *
- * @category    Tests
- * @package     Opus\Identifier
- * @author      Ralf Claussnitzer <ralf.claussnitzer@slub-dresden.de>
- * @author      Thoralf Klein <thoralf.klein@zib.de>
- * @author      Frank Niebling <niebling@slub-dresden.de>
- * @author      Pascal-Nicolas Becker <becker@zib.de>
  */
 
 namespace OpusTest\Identifier;
 
 use Opus\Identifier\Urn;
 use OpusTest\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Test cases for URN and check digit generation.
@@ -131,8 +125,8 @@ class UrnTest extends TestCase
      * @param string $documentId Identifier of the Document.
      * @param string $urn         A full qualified and valid URN.
      * @param string $checkdigit  Check digit valid for the given URN.
-     * @dataProvider provider
      */
+    #[DataProvider('provider')]
     public function testUrn($documentId, $urn, $checkdigit)
     {
         $identifier = new Urn('nbn', 'de:swb:14-opus');
@@ -146,8 +140,8 @@ class UrnTest extends TestCase
      * @param string $documentId Identifier of the Document.
      * @param string $urn         A full qualified and valid URN.
      * @param string $checkdigit  Check digit valid for the given URN.
-     * @dataProvider provider
      */
+    #[DataProvider('provider')]
     public function testCheckDigit($documentId, $urn, $checkdigit)
     {
         $identifier = new Urn('nbn', 'de:swb:14-opus');
@@ -161,8 +155,8 @@ class UrnTest extends TestCase
      * @param string $nid First subnamespace identifier part of the URN.
      * @param string $nss Namespace specific string part of the URN.
      * @param string $msg Message on failing test.
-     * @dataProvider badProvider
      */
+    #[DataProvider('badProvider')]
     public function testInitializeWithInvalidValues($nid, $nss, $msg)
     {
         $this->expectException('InvalidArgumentException', $msg);
@@ -174,8 +168,8 @@ class UrnTest extends TestCase
      *
      * @param string $documentId Identifier of the Document.
      * @param string $msg         Message on failing test.
-     * @dataProvider badIdProvider
      */
+    #[DataProvider('badIdProvider')]
     public function testCallUrnGeneratorWithInvalidValue($documentId, $msg)
     {
         $this->expectException('InvalidArgumentException', $msg);
@@ -188,8 +182,8 @@ class UrnTest extends TestCase
      *
      * @param string $documentId Identifier of the Document.
      * @param string $msg         Message on failing test.
-     * @dataProvider badIdProvider
      */
+    #[DataProvider('badIdProvider')]
     public function testCallCheckDigitGeneratorWithInvalidValue($documentId, $msg)
     {
         $this->expectException('InvalidArgumentException', $msg);
