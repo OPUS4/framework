@@ -119,7 +119,7 @@ class PersonRepository implements PersonRepositoryInterface
             $select->limit($limit, $start);
         }
 
-        $select->order(['trim(last_name)', 'trim(first_name)']);
+        $select->order([new Zend_Db_Expr('trim(last_name)'), new Zend_Db_Expr('trim(first_name)')]);
 
         $result = $table->fetchAll($select);
 
@@ -583,7 +583,7 @@ class PersonRepository implements PersonRepositoryInterface
         }, $identityColumns);
 
         $groupColumns = array_map(function ($value) {
-            return "trim($value)";
+            return new Zend_Db_Expr("trim($value)");
         }, $identityColumns);
 
         $select = $table->select()
