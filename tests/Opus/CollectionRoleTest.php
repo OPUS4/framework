@@ -738,6 +738,7 @@ class CollectionRoleTest extends TestCase
 
         $this->assertIsArray($sets);
         $this->assertCount(1, $sets);
+        $this->assertContains($document->getId(), $sets);
     }
 
     /**
