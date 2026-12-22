@@ -720,6 +720,26 @@ class CollectionRoleTest extends TestCase
         $this->assertCount(0, $sets);
     }
 
+    public function testGetDocumentIdsInSetIntValues()
+    {
+        $root       = $this->object->addRootCollection();
+        $collection = $root->addLastChild();
+        $collection->setOaiSubset('foo');
+        $this->object->store();
+
+        $collectionRoleRepository = $this->getCollectionRoleRepository();
+
+        $document = Document::new();
+        $document->addCollection($collection);
+        $document->store();
+
+        $oaiSetName = $this->object->getOaiName();
+        $sets       = $collectionRoleRepository->getDocumentIdsInSet("$oaiSetName:foo");
+
+        $this->assertIsArray($sets);
+        $this->assertCount(1, $sets);
+    }
+
     /**
      * Check if setting position works
      */

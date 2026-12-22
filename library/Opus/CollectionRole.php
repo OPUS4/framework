@@ -839,7 +839,9 @@ SQL;
                 . "   AND collection_id IN ($subselect) ";
 
         $db = Zend_Db_Table::getDefaultAdapter();
-        return $db->fetchCol($select);
+        return array_map( function($value) {
+           return (int) $value;
+        },  $db->fetchCol($select));
     }
 
     /**
