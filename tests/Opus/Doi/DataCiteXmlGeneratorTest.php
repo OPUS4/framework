@@ -633,6 +633,24 @@ class DataCiteXmlGeneratorTest extends TestCase
         $this->assertEquals(1, $result->length);
     }
 
+    public function testLanguageElementFallback()
+    {
+        $docId    = $this->createDocWithRequiredFields();
+        $document = new Document($docId);
+        $document->getTitleMain()[0]->setLanguage('mul');
+        $document->setLanguage('mul');
+        $document->store();
+
+        $generator = new DataCiteXmlGenerator();
+
+        $output = $generator->getXml($document);
+
+        $xpath = $this->prepareXpathFromResultString($output);
+
+        $result = $xpath->query('//ns:language[text()="mul"]');
+        $this->assertEquals(1, $result->length);
+    }
+
     /**
      * The DataCite-XML should not contain files, which are invisible in oai
      * Test if both invisible files are hided
